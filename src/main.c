@@ -6,7 +6,7 @@
 #include "freertos/task.h"      
 
 // Завдання 1 ********************************************************************************************
-/*#define BUTTON_GPIO GPIO_NUM_5      // номер gpio кнопки
+#define BUTTON_GPIO GPIO_NUM_5      // номер gpio кнопки
 
 static volatile int counter = 0; 
 
@@ -20,7 +20,7 @@ void app_main(void)
 {
     gpio_set_direction(BUTTON_GPIO, GPIO_MODE_INPUT); // Налаштування GPIO як INPUT 
     gpio_set_pull_mode(BUTTON_GPIO, GPIO_PULLUP_ONLY);  // вмикаємо внутрішню підтяжку
-    gpio_set_intr_type(BUTTON_GPIO, GPIO_INTR_ANYEDGE); // налаштування переривання на обидва фронти сигналу
+    gpio_set_intr_type(BUTTON_GPIO, GPIO_INTR_NEGEDGE); // налаштування переривання на обидва фронти сигналу
 
     gpio_install_isr_service(0);  // сервіс обробки переривань
     gpio_isr_handler_add(BUTTON_GPIO, button_handler, NULL); // функція для обробки переривань
@@ -30,7 +30,7 @@ void app_main(void)
         ESP_LOGI("BUTTON", "Counter: %d", counter);
         vTaskDelay(pdMS_TO_TICKS(500));  
     }
-}*/
+}
 // Завдання 2 **************************************************************************
 
 /*#define BUTTON_GPIO GPIO_NUM_5      // номер gpio кнопки
@@ -84,7 +84,7 @@ void app_main(void)
     }
 }*/
 // Завдання 3 **********************************************************************************
-#define BUTTON_GPIO GPIO_NUM_5      // номер gpio кнопки
+/*#define BUTTON_GPIO GPIO_NUM_5      // номер gpio кнопки
 #define DEBOUNCE_TIME_MS 50         // затримка
 
 static volatile uint32_t interrupt_count = 0; // лічильник переривань
@@ -138,7 +138,7 @@ void app_main(void)
 
     vTaskDelay(pdMS_TO_TICKS(10));
 }
-}
+}*/
 // Завдання 4 *****************************************************************************************
 /*#define BUTTON_GPIO GPIO_NUM_5      // номер gpio кнопки
 #define DEBOUNCE_TIME_MS 50         // затримка
